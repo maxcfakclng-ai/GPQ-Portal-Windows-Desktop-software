@@ -1,0 +1,39 @@
+appId: com.gpq.portal.desktop
+productName: GPQ - Portal
+copyright: Copyright © 2026 GPQ - Portal
+asar: true
+
+directories:
+  output: release
+  buildResources: electron/assets
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**"
+  - "!data/**"
+  - "!**/*.map"
+  - "!*.zip"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/assets/icon.ico
+  artifactName: GPQ-Portal-Setup-${version}.${ext}
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GPQ - Portal
+  installerIcon: electron/assets/icon.ico
+  uninstallerIcon: electron/assets/icon.ico
+  uninstallDisplayName: GPQ - Portal
+  deleteAppDataOnUninstall: false
